@@ -1101,3 +1101,86 @@ body {
 .scroll-lead {
   color: #4e3419;
 }
+
+/* ==========================================================================
+   手机端：地图隐藏，房间面板改为全屏，功能与桌面一致
+   ========================================================================== */
+.map-stage {
+  position: relative;
+}
+
+.mm-caret {
+  margin-left: 0.35rem;
+  font-size: 0.7rem;
+  opacity: 0.45;
+}
+
+@media (max-width: 820px) {
+  .map-sheet {
+    display: none;
+  }
+
+  .map-mobile {
+    display: block;
+  }
+
+  .room-panel {
+    position: fixed;
+    inset: 10px;
+    z-index: 950;
+    padding: 1.15rem 1.05rem 0.85rem;
+    border-radius: 10px;
+    transform: scale(0.96);
+  }
+
+  .room-panel.open {
+    transform: scale(1);
+  }
+
+  .panel-head h3 {
+    font-size: 1.12rem;
+    letter-spacing: 0.16em;
+  }
+
+  .panel-head span {
+    font-size: 0.72rem;
+  }
+
+  .panel-close {
+    top: -0.55rem;
+    right: -0.35rem;
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .panel-main {
+    margin-top: 0.3rem;
+  }
+
+  .panel-story {
+    font-size: 0.82rem;
+    line-height: 1.85;
+  }
+
+  .panel-list .p-cover {
+    flex-basis: 72px;
+    height: 50px;
+  }
+
+  .panel-list b {
+    font-size: 0.9rem;
+  }
+
+  .panel-list em {
+    -webkit-line-clamp: 2;
+  }
+
+  .panel-foot {
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+  }
+
+  .panel-hint {
+    font-size: 0.7rem;
+  }
+}

@@ -69,22 +69,44 @@
 
   /* ---------- 房间面板 ---------- */
   function openPanel (panel, node) {
-    var sr = sheet.getBoundingClientRect()
-    var nr = node.getBoundingClientRect()
-    var ox = ((nr.left + nr.width / 2) - sr.left) / sr.width * 100
-    var oy = ((nr.top + nr.height / 2) - sr.top) / sr.height * 100
-
-    panel.style.transformOrigin = ox.toFixed(2) + '% ' + oy.toFixed(2) + '%'
+    // 手机上地图是隐藏的，面板变成全屏，从中间放大就行
+    if (!sheet || window.matchMedia('(max-width: 820px)').matches) {
+      panel.style.transformOrigin = '50% 50%'
+    } else {
+      var sr = sheet.getBoundingClientRect()
+      var nr = node.getBoundingClientRect()
+      var ox = ((nr.left + nr.width / 2) - sr.left) / sr.width * 100
+      var oy = ((nr.top + nr.height / 2) - sr.top) / sr.height * 100
+      panel.style.transformOrigin = ox.toFixed(2) + '% ' + oy.toFixed(2) + '%'
+    }
 
     if (current && current !== panel) current.classList.remove('open')
     panel.classList.add('open')
-    sheet.classList.add('expanded')
+    if (sheet) sheet.classList.add('expanded')
     current = panel
 
     var main = panel.querySelector('.panel-main')
     if (main) main.scrollTop = 0
     var btn = panel.querySelector('.panel-close')
     if (btn) btn.focus({ preventScroll: true })
+  }
+
+  function activate (node, e) {
+    if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)) return
+
+    if (node.getAttribute('data-scroll') === '1' && intro) {
+      if (e) { e.preventDefault(); e.stopPropagation() }
+      closePanel()
+      lastFocus = node
+      openScroll(false)
+      return
+    }
+
+    var panel = panelFor(node.getAttribute('data-room'))
+    if (!panel) return
+    if (e) { e.preventDefault(); e.stopPropagation() }
+    lastFocus = node
+    openPanel(panel, node)
   }
 
   function closePanel () {
@@ -115,23 +137,14 @@
     })
 
     node.addEventListener('click', function (e) {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+      activate(node, e)
+    })
+  })
 
-      if (isScroll && intro) {
-        e.preventDefault()
-        e.stopPropagation()
-        closePanel()
-        lastFocus = node
-        openScroll(false)
-        return
-      }
-
-      var panel = panelFor(name)
-      if (!panel) return
-      e.preventDefault()
-      e.stopPropagation()
-      lastFocus = node
-      openPanel(panel, node)
+  // 手机端：点房间名同样打开面板
+  Array.prototype.slice.call(document.querySelectorAll('.mm-head[data-room]')).forEach(function (head) {
+    head.addEventListener('click', function (e) {
+      activate(head, e)
     })
   })
 
